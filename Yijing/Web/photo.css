@@ -1,0 +1,12 @@
+.photo-tools #photoInfo{color:var(--muted);font-size:12px;line-height:1.55;text-align:center;padding:9px 0 0}
+.photo-tools .has-photo{background-color:#ded9d1;background-image:conic-gradient(#fff5 25%,transparent 0 50%,#fff5 0 75%,transparent 0);background-size:22px 22px;border:1px solid var(--line)}
+.photo-tools .photoBox{position:relative}
+.photo-tools.editing .photoBox{height:clamp(132px,22vh,225px);margin-top:12px}
+.photo-tools .in-progress:after{position:absolute;content:"";width:20px;height:20px;border:3px solid #fffc;border-top-color:var(--wine);border-radius:50%;animation:cut-spin .9s linear infinite;bottom:12px;right:12px;box-shadow:0 1px 6px #36151633}
+@keyframes cut-spin{to{transform:rotate(360deg)}}
+.cut-tools{display:flex;align-items:center;gap:6px;margin-top:9px}
+.cut-tools button{font-size:13px;color:var(--wine);height:40px;flex:1;background:var(--card);border:1px solid var(--line);border-radius:13px;font-weight:550;gap:5px}
+.cut-tools #autoCut{flex:1.26}
+.cut-tools #touchUp{background:var(--wine);color:#fff;border-color:transparent}
+.detail .edit{flex-shrink:0}
+@media(max-width:350px){.cut-tools button{font-size:12px}}

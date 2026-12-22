@@ -1,0 +1,265 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D1F3A870A712000000000011 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F3A870A712000000000001 /* AppDelegate.swift */; };
+		D1F3A870A712000000000012 /* ClosetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F3A870A712000000000002 /* ClosetViewController.swift */; };
+		D1F3A870A712000000000013 /* WebAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F3A870A712000000000003 /* WebAssets.swift */; };
+		D1F3A870A712000000000014 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = D1F3A870A712000000000004 /* Web */; };
+		D1F3A870A712000000000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D1F3A870A712000000000005 /* Assets.xcassets */; };
+		D1F3A870A712000000000016 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D1F3A870A712000000000006 /* PrivacyInfo.xcprivacy */; };
+		D1F3A870A712000000000018 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1F3A870A712000000000008 /* WebKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		D1F3A870A712000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		D1F3A870A712000000000002 /* ClosetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosetViewController.swift; sourceTree = "<group>"; };
+		D1F3A870A712000000000003 /* WebAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebAssets.swift; sourceTree = "<group>"; };
+		D1F3A870A712000000000004 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
+		D1F3A870A712000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.xcassets; path = Assets.xcassets; sourceTree = "<group>"; };
+		D1F3A870A712000000000006 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D1F3A870A712000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D1F3A870A712000000000008 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		D1F3A870A712000000000009 /* Yijing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Yijing.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D1F3A870A712000000000022 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1F3A870A712000000000018 /* WebKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D1F3A870A712000000000030 = {
+			isa = PBXGroup;
+			children = (
+				D1F3A870A712000000000031 /* Yijing */,
+				D1F3A870A712000000000032 /* Frameworks */,
+				D1F3A870A712000000000033 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D1F3A870A712000000000031 /* Yijing */ = {
+			isa = PBXGroup;
+			children = (
+				D1F3A870A712000000000001 /* AppDelegate.swift */,
+				D1F3A870A712000000000002 /* ClosetViewController.swift */,
+				D1F3A870A712000000000003 /* WebAssets.swift */,
+				D1F3A870A712000000000004 /* Web */,
+				D1F3A870A712000000000005 /* Assets.xcassets */,
+				D1F3A870A712000000000006 /* PrivacyInfo.xcprivacy */,
+				D1F3A870A712000000000007 /* Info.plist */,
+			);
+			path = Yijing;
+			sourceTree = "<group>";
+		};
+		D1F3A870A712000000000032 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D1F3A870A712000000000008 /* WebKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D1F3A870A712000000000033 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D1F3A870A712000000000009 /* Yijing.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D1F3A870A712000000000040 /* Yijing */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D1F3A870A712000000000051 /* Build configuration list for PBXNativeTarget "Yijing" */;
+			buildPhases = (
+				D1F3A870A712000000000021 /* Sources */,
+				D1F3A870A712000000000022 /* Frameworks */,
+				D1F3A870A712000000000023 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Yijing;
+			productName = Yijing;
+			productReference = D1F3A870A712000000000009 /* Yijing.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D1F3A870A712000000000041 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D1F3A870A712000000000040 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = D1F3A870A712000000000050 /* Build configuration list for PBXProject "Yijing" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = D1F3A870A712000000000030;
+			productRefGroup = D1F3A870A712000000000033 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D1F3A870A712000000000040 /* Yijing */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D1F3A870A712000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1F3A870A712000000000014 /* Web in Resources */,
+				D1F3A870A712000000000015 /* Assets.xcassets in Resources */,
+				D1F3A870A712000000000016 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D1F3A870A712000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1F3A870A712000000000011 /* AppDelegate.swift in Sources */,
+				D1F3A870A712000000000012 /* ClosetViewController.swift in Sources */,
+				D1F3A870A712000000000013 /* WebAssets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D1F3A870A712000000000060 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D1F3A870A712000000000061 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D1F3A870A712000000000062 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Yijing/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yijing.closet;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D1F3A870A712000000000063 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Yijing/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yijing.closet;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D1F3A870A712000000000050 /* Build configuration list for PBXProject "Yijing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D1F3A870A712000000000060 /* Debug */,
+				D1F3A870A712000000000061 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D1F3A870A712000000000051 /* Build configuration list for PBXNativeTarget "Yijing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D1F3A870A712000000000062 /* Debug */,
+				D1F3A870A712000000000063 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D1F3A870A712000000000041 /* Project object */;
+}

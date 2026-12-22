@@ -1,0 +1,17 @@
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.xcarchive
+*.p8
+*.p12
+*.cer
+*.pem
+*.mobileprovision
+*.keychain*
+.env*
+__pycache__/
+*.pyc
+*.xcresult
+.DS_Store

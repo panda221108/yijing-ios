@@ -1,0 +1,26 @@
+/* Safe areas in Safari, standalone mode and WKWebView. */
+html,body{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:16px}
+#app{height:100%;height:100dvh;padding-top:env(safe-area-inset-top,0px)}
+#nav{height:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+#nav button{font-size:12px}
+.field input,.field select,.search input{font-size:16px}
+.field select{-webkit-appearance:none;appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,#796f64 50%),linear-gradient(135deg,#796f64 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 17px) 53%,calc(100% - 11px) 53%;background-repeat:no-repeat}
+.panel{padding-bottom:max(24px,env(safe-area-inset-bottom,0px));max-height:min(95%,calc(100% - env(safe-area-inset-top,0px)))}
+#ty-root{padding-top:env(safe-area-inset-top,0px)}
+#ty-root .ty-foot{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.wardrobe,.st-board,#viewer,#ty-canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@media(max-width:390px){
+  #screen.page-closet{padding-inline:12px;gap:10px}
+  .bar.home{gap:7px}
+  .st-root .st-head{gap:6px}
+  .st-root .st-title{font-size:22px}
+}
+@media(max-height:665px){
+  #nav{height:calc(58px + env(safe-area-inset-bottom,0px))}
+  #screen.page-closet{gap:8px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  #screen.page-closet{padding-inline:18px}
+  .wardrobe{flex-basis:510px}
+}

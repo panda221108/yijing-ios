@@ -1,0 +1,9 @@
+* text=auto
+*.swift text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.glb binary
+*.onnx binary
+*.wasm binary
+*.jpg binary
+*.png binary

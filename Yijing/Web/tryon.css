@@ -1,0 +1,136 @@
+#ty-root {
+  --ty-ink: #302a24;
+  --ty-muted: #776b60;
+  --ty-wine: #863e4c;
+  --ty-line: #e7dbce;
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top,0px);
+  color: var(--ty-ink);
+  background: #f9f6ef;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-align: left;
+  overscroll-behavior: contain;
+}
+#ty-root *, #ty-root { box-sizing: border-box; }
+#ty-root [hidden] { display: none !important; }
+#ty-root button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex-shrink: 0; border: 0; cursor: pointer; padding: 0; margin: 0; background: transparent;
+  font: inherit; color: inherit; border-radius: 14px; touch-action: manipulation;
+}
+#ty-root button:active { opacity: .72; }
+#ty-root svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+#ty-root h2 { font-size: 21px; margin: 6px 0; font-weight: 650; }
+#ty-root p { margin: 0; color: var(--ty-muted); font-size: 13px; line-height: 1.75; }
+#ty-root .ty-bar {
+  display: grid; grid-template-columns: 44px 1fr 44px; flex: none;
+  padding: 5px 12px; text-align: center; align-items: center;
+}
+#ty-root .ty-bar strong { font-size: 18px; letter-spacing: 1px; }
+#ty-root .ty-bar button { width: 44px; height: 44px; }
+#ty-root .ty-bar svg { width: 23px; height: 23px; }
+#ty-main { min-height: 0; flex: 1; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+#ty-root .ty-preview { display: flex; flex-direction: column; min-height: 355px; height: 100%; padding: 0 16px; }
+#ty-types {
+  display: flex; padding: 4px; background: #eee8de; border-radius: 22px; flex: none;
+  margin: 2px auto 12px; width: 100%; max-width: 345px;
+}
+#ty-root #ty-types button { flex: 1; height: 38px; border-radius: 18px; color: var(--ty-muted); font-size: 13px; white-space: nowrap; }
+#ty-root #ty-types button[data-kind="self"] { flex: 1.45; gap: 4px; }
+#ty-root #ty-types #ty-replace { flex: .78; color: var(--ty-wine); }
+#ty-types svg { width: 16px; height: 16px; }
+#ty-root #ty-types button.ty-active { color: var(--ty-wine); font-weight: 650; background: #fffdf9; box-shadow: 0 2px 6px #4c362513; }
+#ty-root .ty-art {
+  position: relative; min-height: 0; flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background: linear-gradient(145deg,#e8e4df,#dad7d2 40%,#f2ede7);
+  border-radius: 24px;
+}
+#ty-canvas {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 100%;
+  touch-action: none; user-select: none; cursor: grab;
+}
+#ty-root .ty-art span, #ty-root #ty-reset {
+  position: absolute; top: 11px; background: rgba(255,253,248,.86);
+  color: #63564d; border-radius: 18px;
+}
+#ty-root .ty-art span { left: 12px; padding: 5px 10px; font-size: 11px; letter-spacing: .6px; pointer-events: none; }
+#ty-root #ty-reset { right: 10px; height: 36px; width: 36px; }
+#ty-root .ty-caption { flex: none; margin: 7px 0 8px; font-size: 12px; text-align: center; }
+#ty-pieces {
+  position: relative; display: flex; flex: none; align-self: center; max-width: 100%; overflow: auto; gap: 8px;
+  padding: 2px; scrollbar-width: none;
+}
+#ty-pieces::-webkit-scrollbar { display: none; }
+#ty-root #ty-pieces button {
+  height: 54px; width: 54px; border-radius: 13px; padding: 3px; background: #fffdf9;
+  border: 1px solid var(--ty-line);
+}
+#ty-pieces img { width: 100%; height: 100%; object-fit: contain; }
+#ty-root #ty-pieces button.ty-active { border-color: var(--ty-wine); box-shadow: 0 0 0 1px var(--ty-wine); }
+#ty-pieces .ty-off img { opacity: .32; }
+#ty-root .ty-adjust { display: flex; flex: none; align-items: center; gap: 6px; min-height: 44px; margin-top: 2px; }
+#ty-piece { width: 25%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; }
+#ty-percent { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ty-muted); min-width: 34px; text-align: end; }
+#ty-size { margin: 0; padding: 0; height: 36px; accent-color: var(--ty-wine); flex: 1; min-width: 0; }
+#ty-root #ty-toggle, #ty-root #ty-rotate { min-height: 44px; min-width: 40px; color: var(--ty-wine); font-size: 13px; }
+#ty-root #ty-toggle { background: #efe7de; border-radius: 12px; padding: 0 7px; }
+#ty-msg { flex: none; background: #f2e5e2; color: var(--ty-wine); padding: 8px 14px; margin: 2px 18px; font-size: 13px; line-height: 1.55; border-radius: 12px; }
+#ty-root .ty-foot {
+  display: flex; flex: none; gap: 12px; padding: 10px 18px max(15px,env(safe-area-inset-bottom));
+}
+#ty-root .ty-foot button { flex: 1; min-height: 48px; background: #ede6dc; font-size: 15px; font-weight: 600; }
+#ty-root .ty-foot .ty-primary { background: var(--ty-wine); color: #fff; flex: 1.35; }
+#ty-root .ty-config { padding: 8px 22px 12px; }
+#ty-root .ty-config label { display: block; font-weight: 600; margin: 18px 0 0; }
+#ty-root .ty-config input {
+  display: block; color: var(--ty-ink); background: #fffdf9;
+  margin: 6px 0; width: 100%; padding: 12px; border: 1px solid var(--ty-line);
+  border-radius: 12px; font-family: inherit; font-weight: 400; font-size: 16px;
+  line-height: 1.5; user-select: text; outline: none;
+}
+#ty-root .ty-config input:focus { border-color: var(--ty-wine); }
+#ty-root .ty-config small { color: var(--ty-muted); font-size: 12px; }
+#ty-root .ty-config aside {
+  display: flex; align-items: flex-start; gap: 10px; color: #705950; background: #efe7de;
+  margin-top: 20px; padding: 14px; font-size: 12px; line-height: 1.8; border-radius: 14px;
+}
+#ty-root #ty-clear { display: flex; color: var(--ty-wine); min-height: 44px; margin: 8px auto; }
+#ty-root .ty-busy, #ty-root .ty-result {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; text-align: center; padding: 8px 22px; height: 100%;
+}
+#ty-root .ty-result img { min-height: 0; min-width: 0; max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 18px; }
+#ty-root .ty-result p { flex: none; }
+#ty-root .ty-busy p { max-width: 260px; }
+#ty-root .ty-busy svg { width: 38px; height: 38px; color: var(--ty-wine); animation: ty-pulse 1.6s ease-in-out infinite alternate; }
+@keyframes ty-pulse { from { opacity: .45; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+@media (max-height: 660px) {
+  #ty-root .ty-bar { padding-block: 0; }
+  #ty-root .ty-foot { padding-block: 7px max(9px,env(safe-area-inset-bottom)); }
+  #ty-root #ty-pieces button { width: 46px; height: 46px; }
+  #ty-types { margin-bottom: 7px; }
+  #ty-root .ty-caption { margin-block: 4px; }
+}
+@media (max-width: 360px) {
+  #ty-root .ty-preview { padding-inline: 10px; }
+  #ty-root .ty-adjust { gap: 4px; }
+  #ty-root .ty-foot { padding-inline: 10px; gap: 8px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
+  #ty-root { max-width: 780px; padding-inline: max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right)); }
+  #ty-root .ty-preview { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,1.35fr); grid-template-rows: auto auto auto auto; gap: 2px 12px; min-height: 188px; padding-inline: 0; }
+  #ty-root .ty-art { grid-area: 1 / 1 / -1 / 2; }
+  #ty-root #ty-pieces { justify-self: center; }
+  #ty-root .ty-adjust { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ty-root .ty-busy svg { animation: none; }
+}
