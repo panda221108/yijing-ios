@@ -5,12 +5,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "模拟器检查不需账号，TestFlight 会签名并上传给 Apple"
+        description: "simulator 启动模拟器，device 生成未签名归档，仅 testflight 会向 Apple 上传"
         required: true
         type: choice
         default: simulator
         options:
           - simulator
+          - device
           - testflight
 
 permissions:
@@ -35,6 +36,27 @@ jobs:
           name: Yijing-iPhone
           path: build/iPhone.png
           retention-days: 3
+
+  device:
+    if: inputs.mode == 'device' && github.event.repository.private
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 ci/check_project.py
+      - name: Build unsigned iPhone release and verify arm64
+        run: python3 ci/apple.py device
+      - name: Keep archive permissions and symbols
+        run: ditto -c -k --keepParent build/Yijing.xcarchive build/Yijing-unsigned.xcarchive.zip
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: Yijing-unsigned-iphoneos
+          path: build/Yijing-unsigned.xcarchive.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
 
   testflight:
     if: inputs.mode == 'testflight' && github.ref == 'refs/heads/main' && github.event.repository.private

@@ -4,7 +4,7 @@
 
 ## 只有 Windows 和 iPhone
 
-工程自带 [GitHub Actions 工作流](.github/workflows/ios.yml)。两个选项都需要手动运行。模拟器检查无需 Apple 开发者会员。要给自己的 iPhone 发 TestFlight 版本，需要有效的 Apple Developer Program 会员或相应团队权限。
+工程自带 [GitHub Actions 工作流](.github/workflows/ios.yml)。三个选项都需要手动运行。模拟器检查和未签名的设备归档无需 Apple 开发者会员。要给自己的 iPhone 发 TestFlight 版本，需要有效的 Apple Developer Program 会员或相应团队权限。
 
 ### 先检查能否编译和启动
 
@@ -12,6 +12,10 @@
 2. 先在 GitHub 的 Billing and licensing 中核对 [Actions 可用额度和计费](https://docs.github.com/en/billing/concepts/product-billing/github-actions)。使用标准 macOS runner，模拟器任务限时 12 分钟，上传任务限时 20 分钟。额度用完可能收费或停跑。
 3. 在仓库打开 **Actions → Yijing iPhone → Run workflow**，分支选 `main`，模式选 `simulator`。这会在云端 Mac 上编译、检查打包资源、创建全新的模拟器并启动应用。检查首页的五个导航按钮、六张示例图片和本地存储。完成后可在该次运行的 Artifacts 中下载 `Yijing-iPhone` 截图，截图保留三天。
 4. 这一步不上传 Apple，模拟器产物不能在 iPhone 上安装。若检查失败，先查看运行日志和截图。官网说明见 [手动运行工作流](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)。
+
+### 检查真机版能否编译
+
+选择 `device` 模式会生成面向 iPhoneOS 的 Release 归档并检查 arm64 架构，限时 10 分钟。可在 Artifacts 下载 `Yijing-unsigned-iphoneos`，保留一天。里面的 `.xcarchive.zip` 包含程序和调试符号。这个模式不读取签名密钥，不上传 Apple。未签名产物无法直接安装到 iPhone。以后做 TestFlight 测试时会使用你自己的套装 ID 和递增版本号重新归档。
 
 ### 第一次配置 TestFlight
 

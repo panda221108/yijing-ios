@@ -95,19 +95,30 @@ def simulator():
         subprocess.run([*sim, "delete", udid], check=False)
 
 
-def archive():
-    team, bundle = identity()
-    number = build_number()
+def device():
+    archive(distribute=False)
+
+
+def archive(distribute=True):
+    settings = []
+    if distribute:
+        team, bundle = identity()
+        number = build_number()
+        settings = [f"DEVELOPMENT_TEAM={team}", f"PRODUCT_BUNDLE_IDENTIFIER={bundle}",
+                    f"CURRENT_PROJECT_VERSION={number}"]
     # The app has no additional entitlements. Xcode will sign on export using
     # Apple's cloud-managed distribution certificate, without a local .p12.
     run(*XCODE, "-configuration", "Release", "-destination", "generic/platform=iOS",
         "-archivePath", str(ARCHIVE), "CODE_SIGNING_ALLOWED=NO", "CODE_SIGNING_REQUIRED=NO",
-        f"DEVELOPMENT_TEAM={team}", f"PRODUCT_BUNDLE_IDENTIFIER={bundle}",
-        f"CURRENT_PROJECT_VERSION={number}", "archive")
+        *settings, "archive")
     info = check_app(APP)
-    if info["CFBundleIdentifier"] != bundle or info["CFBundleVersion"] != number:
+    if distribute and (info["CFBundleIdentifier"] != bundle or info["CFBundleVersion"] != number):
         raise SystemExit("Archive identifier or build number mismatch. Stopping before upload.")
-    print(f"Archived {bundle} {info['CFBundleShortVersionString']} ({number}).")
+    executable = str(APP / info["CFBundleExecutable"])
+    run("xcrun", "lipo", executable, "-verify_arch", "arm64")
+    if info.get("DTPlatformName") != "iphoneos" or "iPhoneOS" not in info["CFBundleSupportedPlatforms"]:
+        raise SystemExit("Expected iPhoneOS device output, got another platform.")
+    print(f"Verified arm64 iPhoneOS Release {info['CFBundleShortVersionString']} ({info['CFBundleVersion']}).")
 
 
 def upload():
@@ -137,12 +148,12 @@ def upload():
 
 
 if __name__ == "__main__":
-    modes = {"simulator": simulator, "archive": archive, "upload": upload}
+    modes = {"simulator": simulator, "device": device, "archive": archive, "upload": upload}
     if len(sys.argv) != 2 or sys.argv[1] not in modes:
-        raise SystemExit("Usage: python3 ci/apple.py simulator|archive|upload")
+        raise SystemExit("Usage: python3 ci/apple.py simulator|device|archive|upload")
     if sys.platform != "darwin" or os.getenv("GITHUB_ACTIONS") != "true":
         raise SystemExit("Use the GitHub Actions macOS runner for this command.")
-    if sys.argv[1] != "simulator" and (os.getenv("GITHUB_REF") != "refs/heads/main"
+    if sys.argv[1] in ("archive", "upload") and (os.getenv("GITHUB_REF") != "refs/heads/main"
                                       or os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch"):
         raise SystemExit("TestFlight is available only for a manual run on main.")
     BUILD.mkdir(exist_ok=True)
